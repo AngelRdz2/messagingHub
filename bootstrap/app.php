@@ -15,6 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['hub.tenant' => AuthenticateTenant::class]);
+        $middleware->redirectGuestsTo(fn () => route('login'));
+        $middleware->redirectUsersTo(fn () => route('channels.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // La API siempre responde JSON (también en errores de validación, 404 y 500).

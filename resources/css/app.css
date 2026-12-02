@@ -4,8 +4,104 @@
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
+@source '../../app/**/*.php';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Mismo tema que el CRM: azul marino para la navegación, tarjetas con bg-surface y modo oscuro por variables. */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+    --color-navy-700: #223165;
+    --color-navy-800: #18234a;
+    --color-navy-900: #111a38;
+    --color-navy-950: #0a1128;
+
+    --color-surface: #ffffff;
+    --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06);
 }
+
+@layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    .dark {
+        color-scheme: dark;
+
+        --color-surface: #131c2e;
+
+        --color-slate-50: #0d1424;
+        --color-slate-100: #1b2537;
+        --color-slate-200: #263247;
+        --color-slate-300: #36435a;
+        --color-slate-400: #64748b;
+        --color-slate-500: #94a3b8;
+        --color-slate-600: #a9b6c8;
+        --color-slate-700: #cbd5e1;
+        --color-slate-800: #e2e8f0;
+        --color-slate-900: #f1f5f9;
+
+        --color-indigo-50: color-mix(in oklab, var(--color-indigo-500) 12%, transparent);
+        --color-indigo-100: color-mix(in oklab, var(--color-indigo-500) 20%, transparent);
+        --color-rose-50: color-mix(in oklab, var(--color-rose-500) 12%, transparent);
+        --color-rose-200: color-mix(in oklab, var(--color-rose-500) 32%, transparent);
+        --color-amber-50: color-mix(in oklab, var(--color-amber-500) 12%, transparent);
+        --color-amber-200: color-mix(in oklab, var(--color-amber-500) 32%, transparent);
+        --color-emerald-50: color-mix(in oklab, var(--color-emerald-500) 12%, transparent);
+        --color-emerald-200: color-mix(in oklab, var(--color-emerald-500) 32%, transparent);
+        --color-sky-50: color-mix(in oklab, var(--color-sky-500) 12%, transparent);
+        --color-violet-50: color-mix(in oklab, var(--color-violet-500) 12%, transparent);
+
+        --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.25);
+    }
+
+    html {
+        -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+        @apply bg-slate-50 text-slate-800;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    button:not(:disabled),
+    a[href],
+    label[for],
+    select:not(:disabled) {
+        cursor: pointer;
+    }
+}
+
+@layer components {
+    .form-input {
+        @apply block w-full rounded-lg border border-slate-300 bg-surface px-3 py-2 text-sm text-slate-900 shadow-xs placeholder:text-slate-400 transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 focus:outline-none disabled:bg-slate-50 disabled:text-slate-500;
+    }
+
+    .form-input.has-error {
+        @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/15;
+    }
+
+    .table-base {
+        @apply min-w-full divide-y divide-slate-200 text-sm;
+    }
+
+    .table-base thead th {
+        @apply bg-slate-50/80 px-4 py-3 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase whitespace-nowrap;
+    }
+
+    .table-base tbody td {
+        @apply px-4 py-3 text-slate-700 align-middle;
+    }
+}
+
+/* Modo oscuro: textos de acento más claros para mantener el contraste */
+.dark :is(.text-indigo-600, .text-indigo-700) { color: var(--color-indigo-300); }
+.dark :is(.text-rose-600, .text-rose-700) { color: var(--color-rose-300); }
+.dark :is(.text-amber-700, .text-amber-800, .text-amber-900) { color: var(--color-amber-300); }
+.dark :is(.text-emerald-700, .text-emerald-800) { color: var(--color-emerald-300); }
+.dark :is(.text-sky-700) { color: var(--color-sky-300); }
+.dark :is(.text-violet-700) { color: var(--color-violet-300); }

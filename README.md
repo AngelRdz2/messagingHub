@@ -45,7 +45,20 @@ Pruebas: `php artisan test`.
 > `APP_KEY` cifra las credenciales de los canales y los secretos de las empresas. Si se pierde, hay que volver a
 > registrarlos.
 
-## Alta de una empresa, su número y su rol del bot
+## Panel de administración
+
+`https://<hub>/` (inicio de sesión). Ahí se configuran:
+
+- **Números** (`/numeros`): proveedor de cada número (Meta, Twilio o simulador) con sus credenciales cifradas, rol del
+  bot que lo atiende, límite de envíos, URL del webhook para registrar en Meta/Twilio y prueba de envío.
+- **Empresas** (`/empresas`): sistemas que usan el hub, su URL de eventos y su llave de API (se muestra una sola vez;
+  se puede renovar).
+
+Administradores: `php artisan hub:admin correo@ejemplo.com` (pide la contraseña) o `--generate` para generar una.
+
+Los sistemas (como el CRM) ya no configuran Meta ni Twilio: solo se conectan al hub con su llave.
+
+## Alta por comandos (alternativa al panel)
 
 ```bash
 # 1) Empresa: muestra UNA sola vez la llave de API y el secreto de webhooks
@@ -209,5 +222,5 @@ app/
 ## Pendiente
 
 - Prueba real de punta a punta con ambos proyectos corriendo (hasta ahora cada lado se probó simulando al otro).
-- Panel web para administrar empresas, canales, roles e intenciones (hoy por comandos y base de datos).
+- Editar roles del bot e intenciones desde el panel (hoy con `hub:role` y plantillas cobranza/automotriz).
 - Driver de rol con IA (además de reglas) usando las mismas herramientas.
